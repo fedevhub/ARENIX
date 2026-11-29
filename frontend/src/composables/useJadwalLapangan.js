@@ -23,7 +23,6 @@ export function useJadwalLapangan(lapanganId) {
 
   const aktif = computed(() => lapangan.value?.status === "Aktif");
 
-  // Daftar slot lapangan
   const slots = computed(() =>
     lapangan.value
       ? bangunSlot({
@@ -35,7 +34,6 @@ export function useJadwalLapangan(lapanganId) {
       : [],
   );
 
-  // Durasi booking dalam jam
   const durasi = computed(() => {
     if (!pilihan.value) return 0;
 
@@ -47,7 +45,6 @@ export function useJadwalLapangan(lapanganId) {
     return (selesai - mulai) / 60;
   });
 
-  // Cek apakah jadwal booking melewati jam mulai lampu
   const lampuTersedia = computed(() => {
     if (!pilihan.value || !lapangan.value) {
       return false;
@@ -64,10 +61,8 @@ export function useJadwalLapangan(lapanganId) {
     return mulaiBooking >= mulaiLampu;
   });
 
-  // Lampu otomatis aktif berdasarkan jadwal booking
   const lampuAktif = computed(() => lampuTersedia.value);
 
-  // Rincian biaya booking
   const biaya = computed(() =>
     hitungBiaya({
       tarifLapangan: tarifLapangan.value,
@@ -80,10 +75,8 @@ export function useJadwalLapangan(lapanganId) {
     }),
   );
 
-  // Biaya tambahan lampu hanya sekali per booking.
   const tambahanLampuPerJam = computed(() => biaya.value.biayaLampu);
 
-  // Sinkronisasi status lampu
   watch(
     lampuTersedia,
     (tersedia) => {
@@ -92,7 +85,6 @@ export function useJadwalLapangan(lapanganId) {
     { immediate: true },
   );
 
-  // Memuat jadwal booking
   async function muatJadwal() {
     if (!lapangan.value || !aktif.value) {
       booking.value = [];
@@ -112,7 +104,6 @@ export function useJadwalLapangan(lapanganId) {
     }
   }
 
-  // Memilih rentang slot
   function pasangPilihan(mulai, selesai) {
     if (!mulai || !selesai) return;
 
@@ -132,7 +123,6 @@ export function useJadwalLapangan(lapanganId) {
     }
   }
 
-  // Memuat data awal lapangan dan tarif
   async function muatAwal(prefill = {}) {
     loading.value = true;
     error.value = "";
@@ -165,7 +155,6 @@ export function useJadwalLapangan(lapanganId) {
     }
   }
 
-  // Mengganti tanggal booking
   async function gantiTanggal(ymd) {
     tanggal.value = ymd;
     pilihan.value = null;
@@ -174,7 +163,6 @@ export function useJadwalLapangan(lapanganId) {
     await muatJadwal();
   }
 
-  // Dipertahankan agar kompatibel dengan komponen yang sudah ada
   function setLampu(nilai) {
     pakaiLampu.value = lampuTersedia.value ? true : Boolean(nilai);
   }

@@ -4,11 +4,11 @@ import { jam, rupiah, tanggalPanjang, toMinutes } from '@/lib/format'
 
 const props = defineProps({
     slots: { type: Array, default: () => [] },
-    modelValue: { type: Object, default: null }, // { mulai, selesai } | null
+    modelValue: { type: Object, default: null },
     tanggal: { type: String, default: '' },
     hargaPerJam: { type: Number, default: null },
     loading: { type: Boolean, default: false },
-    readonly: { type: Boolean, default: false }, // tamu: hanya lihat
+    readonly: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -45,7 +45,6 @@ function klik(i) {
     const a = idxMulai.value
     const b = idxSelesai.value
 
-    // Perluas pilihan ke slot yang bersebelahan (harus berurutan)
     if (i === a - 1 && s.status === 'Tersedia') return pilih(i, b)
     if (i === b + 1 && s.status === 'Tersedia') return pilih(a, i)
 

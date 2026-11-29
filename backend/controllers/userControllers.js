@@ -161,7 +161,6 @@ const updateUser = async (req, res) => {
     }
 };
 
-// DELETE pengguna
 const deleteUser = async (req, res) => {
     try {
         if (req.params.id === String(req.user.id)) {

@@ -12,15 +12,14 @@ const props = defineProps({
     tarifLapangan: { type: Object, default: null },
     jumlah: { type: Number, default: 7 },
     judul: { type: String, default: 'Pilih jadwal' },
-    catatan: { type: String, default: '' }, // tambahan di baris subjudul
-    tertanam: { type: Boolean, default: false }, // tanpa kartu sendiri (dipasang di dalam kartu induk)
+    catatan: { type: String, default: '' },
+    tertanam: { type: Boolean, default: false }, 
 })
 
 const emit = defineEmits(['update:modelValue'])
 
 const hariIni = toYMD()
 
-// Mulai dari minggu yang memuat tanggal terpilih
 const selisih = Math.max(
     0,
     Math.round((parseYMD(props.modelValue) - parseYMD(hariIni)) / 86400000),

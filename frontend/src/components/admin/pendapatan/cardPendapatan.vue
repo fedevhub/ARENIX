@@ -13,7 +13,6 @@ const data = ref({
 
 const loading = ref(false)
 
-// Format Rp110k, Rp1,5jt, dan seterusnya
 function formatRupiahSingkat(angka) {
     const nilai = Number(angka) || 0
 
@@ -56,7 +55,7 @@ onMounted(ambilRingkasanPendapatan)
 </script>
 
 <template>
-    <div class="grid grid-cols-1 gap-4 py-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 py-3 sm:grid-cols-4 xl:grid-cols-4">
 
         <Card class="shadow-sm">
             <CardContent class="flex flex-col gap-1 px-5 py-0">
@@ -105,6 +104,5 @@ onMounted(ambilRingkasanPendapatan)
                 </p>
             </CardContent>
         </Card>
-
     </div>
 </template>

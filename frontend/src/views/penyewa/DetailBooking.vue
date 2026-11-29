@@ -73,7 +73,7 @@ onMounted(muat)
         <div v-if="loading" class="mt-6 h-96 animate-pulse rounded-3xl bg-white" />
 
         <template v-else-if="booking">
-            <div class="mt-9 flex flex-wrap items-center justify-between gap-4">
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
                 <h1 class="text-3xl font-semibold leading-tight text-[#142744] md:text-[40px]">
                     Detail Booking {{ kodeBooking(booking) }}
                 </h1>
@@ -82,7 +82,6 @@ onMounted(muat)
 
             <div class="mt-5 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
                 <div class="space-y-6">
-                    <!-- Informasi booking -->
                     <section
                         class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                         <h2 class="text-xl font-semibold text-[#142744]">Informasi booking</h2>
@@ -135,7 +134,6 @@ onMounted(muat)
                         </p>
                     </section>
 
-                    <!-- Rincian pembayaran -->
                     <section
                         class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                         <h2 class="mb-3 text-xl font-semibold text-[#142744]">Rincian pembayaran</h2>
@@ -145,14 +143,12 @@ onMounted(muat)
                 </div>
 
                 <div class="space-y-6">
-                    <!-- Status -->
                     <section
                         class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                         <h2 class="mb-5 text-xl font-semibold text-[#142744]">Status booking</h2>
                         <timelineBooking :booking="booking" />
                     </section>
 
-                    <!-- Aksi -->
                     <section
                         class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                         <h2 class="text-xl font-semibold text-[#142744]">Aksi</h2>

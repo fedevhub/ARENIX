@@ -55,7 +55,6 @@ onMounted(ambilDashboard)
 
 <template>
     <main class="min-h-full bg-[#F5F7FA] p-5 md:p-8">
-        <!-- Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#142744] md:text-4xl">
@@ -72,21 +71,18 @@ onMounted(ambilDashboard)
             </p>
         </div>
 
-        <!-- Statistik -->
         <div class="mt-5">
             <cardDashboard :pengguna="data.pengguna" :lapangan="data.lapangan" :booking="data.booking"
                 :pendapatan="data.pendapatan" />
         </div>
 
-        <!-- Grafik -->
-        <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <div class="mt-5 grid grid-cols-2 gap-5 xl:grid-cols-2">
             <chartBar title="Booking Mingguan" variant="stacked" :items="data.bookingMingguan" />
 
             <chartBar title="Pendapatan Bulanan" variant="single" :items="data.pendapatanBulanan" />
         </div>
 
-        <!-- Booking dan Aktivitas -->
-        <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <div class="mt-5 grid grid-cols-2 gap-5 xl:grid-cols-2">
             <tableBooking :items="data.bookingTerbaru.slice(0, 5)" />
 
             <tableLogAktivitas :items="data.aktivitas.slice(0, 5)" />

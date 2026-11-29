@@ -1,13 +1,9 @@
 <template>
     <footer class="mt-20 bg-[#142744] border-t border-[#1F3A5C]">
         <div class="mx-auto max-w-[1200px] px-6 py-12 lg:px-8 lg:py-16">
-
             <div class="flex flex-col gap-10 lg:flex-row lg:justify-between lg:items-start">
-
-                <!-- Kiri: Brand & Deskripsi -->
                 <div class="max-w-sm">
                     <div class="flex items-center gap-3">
-                        <!-- Opsional: Bisa tambahkan logo icon di sini -->
                         <div>
                             <p class="text-2xl font-extrabold leading-none text-white tracking-wide">ARENIX</p>
                             <p class="mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#8BA3C7]">
@@ -21,9 +17,7 @@
                     </p>
                 </div>
 
-                <!-- Kanan: Navigasi -->
                 <div class="flex gap-16 sm:gap-24">
-                    <!-- Kolom Menu 1 -->
                     <div>
                         <h4 class="text-sm font-bold text-white mb-4">Menu</h4>
                         <nav class="flex flex-col gap-3 text-sm font-medium text-[#A9BCD6]">
@@ -33,7 +27,6 @@
                         </nav>
                     </div>
 
-                    <!-- Kolom Menu 2 -->
                     <div>
                         <h4 class="text-sm font-bold text-white mb-4">Akun</h4>
                         <nav class="flex flex-col gap-3 text-sm font-medium text-[#A9BCD6]">
@@ -43,10 +36,8 @@
                         </nav>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Garis Pemisah & Copyright -->
             <div
                 class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#29466B] pt-6 text-xs text-[#8BA3C7]">
                 <p>© 2026 Arenix Sports Center. Semua hak dilindungi.</p>
@@ -55,7 +46,6 @@
                     <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
                 </div>
             </div>
-
         </div>
     </footer>
 </template>

@@ -45,12 +45,10 @@ function getNamaPenyewa(item) {
     )
 }
 
-// Mengambil nama lapangan dari relasi lapangan_id
 function getNamaLapangan(item) {
     return item.lapangan_id?.nama || '-'
 }
 
-// Mengambil dan memformat tanggal booking
 function getTanggalBooking(item) {
     if (!item.tanggal) return '-'
 
@@ -75,7 +73,6 @@ function getTotalBayar(item) {
     return Number(item.total_biaya) || 0
 }
 
-// Format rupiah
 function formatRupiah(angka) {
     return new Intl.NumberFormat('id-ID', {
         style: 'currency',
@@ -88,11 +85,9 @@ function formatRupiah(angka) {
 
 <template>
     <section class="flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xs">
-        <!-- AREA TABEL -->
         <div class="hide-scrollbar max-h-[calc(100vh-340px)] overflow-auto">
             <table class="w-full min-w-[850px] border-collapse text-left text-sm">
 
-                <!-- HEADER -->
                 <thead class="sticky top-0 z-10">
                     <tr class="border-b border-gray-200 bg-[#142744] text-xs font-semibold tracking-wider text-white">
                         <th class="px-6 py-4">
@@ -121,10 +116,7 @@ function formatRupiah(angka) {
                     </tr>
                 </thead>
 
-                <!-- BODY -->
                 <tbody class="divide-y divide-gray-100">
-
-                    <!-- LOADING -->
                     <template v-if="loading && pendapatan.length === 0">
                         <tr v-for="n in 5" :key="n" class="animate-pulse">
                             <td class="px-6 py-4">
@@ -153,7 +145,6 @@ function formatRupiah(angka) {
                         </tr>
                     </template>
 
-                    <!-- DATA KOSONG -->
                     <tr v-else-if="pendapatan.length === 0">
                         <td colspan="6" class="px-6 py-16 text-center">
                             <div class="flex flex-col items-center justify-center">
@@ -171,26 +162,21 @@ function formatRupiah(angka) {
                         </td>
                     </tr>
 
-                    <!-- DATA BOOKING -->
                     <template v-else>
                         <tr v-for="(item, index) in pendapatan" :key="item._id"
                             class="transition-colors hover:bg-gray-50/80">
-                            <!-- NOMOR -->
                             <td class="px-6 py-4 text-sm font-medium text-gray-400">
                                 {{ infoRentang.mulai + index }}
                             </td>
 
-                            <!-- NAMA PENYEWA -->
                             <td class="px-6 py-4 font-semibold text-gray-900">
                                 {{ getNamaPenyewa(item) }}
                             </td>
 
-                            <!-- NAMA LAPANGAN -->
                             <td class="px-6 py-4 text-gray-600">
                                 {{ getNamaLapangan(item) }}
                             </td>
 
-                            <!-- TANGGAL -->
                             <td class="px-6 py-4 text-gray-600">
                                 {{ getTanggalBooking(item) }}
                             </td>
@@ -199,21 +185,17 @@ function formatRupiah(angka) {
                                 {{ getDurasi(item) }}
                             </td>
 
-                            <!-- TOTAL BAYAR -->
                             <td class="px-6 py-4 text-center font-semibold text-gray-900">
                                 {{ formatRupiah(getTotalBayar(item)) }}
                             </td>
                         </tr>
                     </template>
-
                 </tbody>
             </table>
         </div>
 
-        <!-- PAGINATION FOOTER -->
         <div v-if="!loading && infoRentang.total > 0"
             class="flex shrink-0 flex-col items-center justify-between gap-4 border-t border-gray-100 bg-white px-6 py-4 sm:flex-row">
-            <!-- INFO DATA -->
             <p class="text-xs text-gray-500">
                 Menampilkan
 
@@ -236,10 +218,8 @@ function formatRupiah(angka) {
                 pendapatan
             </p>
 
-            <!-- TOMBOL PAGINATION -->
             <div class="flex items-center gap-1.5">
 
-                <!-- SEBELUMNYA -->
                 <Button type="button" variant="outline" size="sm"
                     class="h-8 rounded-lg border-[#dfe3e8] px-2.5 text-xs font-semibold text-gray-700 disabled:opacity-40"
                     :disabled="halamanSaatIni <= 1" @click="emit('ganti-halaman', halamanSaatIni - 1)">
@@ -247,7 +227,6 @@ function formatRupiah(angka) {
                     Sebelumnya
                 </Button>
 
-                <!-- NOMOR HALAMAN -->
                 <button v-for="nomor in totalHalaman" :key="nomor" type="button"
                     class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition-colors"
                     :class="halamanSaatIni === nomor
@@ -257,14 +236,12 @@ function formatRupiah(angka) {
                     {{ nomor }}
                 </button>
 
-                <!-- BERIKUTNYA -->
                 <Button type="button" variant="outline" size="sm"
                     class="h-8 rounded-lg border-[#dfe3e8] px-2.5 text-xs font-semibold text-gray-700 disabled:opacity-40"
                     :disabled="halamanSaatIni >= totalHalaman" @click="emit('ganti-halaman', halamanSaatIni + 1)">
                     Berikutnya
                     <ChevronRight :size="15" class="ml-0.5" />
                 </Button>
-
             </div>
         </div>
     </section>

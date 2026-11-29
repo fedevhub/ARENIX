@@ -7,7 +7,6 @@ import statusBadge from '@/components/shared/statusBadge.vue'
 import rincianPembayaran from '@/components/shared/rincianPembayaran.vue'
 import timelineBooking from '@/components/shared/timelineBooking.vue'
 import infoReservasi from '@/components/petugas/booking/infoReservasi.vue'
-import infoJadwal from '@/components/petugas/booking/infoJadwal.vue'
 import panelTindakan from '@/components/petugas/booking/panelTindakan.vue'
 
 import { getBookingDetail } from '@/services/bookingService'

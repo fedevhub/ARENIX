@@ -9,13 +9,12 @@ const props = defineProps({
 })
 
 const aktif = computed(() => props.daftar.filter((l) => l.status === 'Aktif'))
-// Landing page cukup menampilkan ringkasan agar tabel tidak terlalu panjang.
+
 const aktifTerbatas = computed(() => aktif.value.slice(0, 5))
 
-// Generate jam dari 08.00 sampai 23.00 (bisa disesuaikan)
 const kolom = computed(() => {
     const semuaJam = []
-    for (let i = 8; i <= 23; i++) {
+    for (let i = 8; i <= 24; i++) {
         const jamStr = `${i.toString().padStart(2, '0')}:00`
         semuaJam.push(jamStr)
     }
@@ -34,8 +33,6 @@ const kelas = {
 
 <template>
     <div class="rounded-2xl border border-[#E1E8F0] bg-white shadow-sm overflow-hidden flex flex-col">
-
-        <!-- Header Info & Legenda -->
         <div
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F8FAFC] px-6 py-4 border-b border-[#E1E8F0] shrink-0">
             <p class="text-[13px] text-[#65758B] flex items-center gap-2">
@@ -54,13 +51,10 @@ const kelas = {
             </div>
         </div>
 
-        <!-- Area Tabel yang bisa di-scroll -->
         <div class="overflow-x-auto relative custom-scrollbar">
             <table class="w-full text-left border-separate border-spacing-y-1">
-                <!-- Head Tabel -->
                 <thead>
                     <tr class="text-[11px] font-bold uppercase tracking-wider text-[#65758B]">
-                        <!-- Sticky Kolom Kiri -->
                         <th class="sticky left-0 z-20 bg-white px-6 py-3 min-w-[180px] border-r border-[#E1E8F0]">
                             Lapangan
                         </th>
@@ -70,7 +64,6 @@ const kelas = {
                     </tr>
                 </thead>
 
-                <!-- Body Tabel -->
                 <tbody>
                     <tr v-if="loading">
                         <td :colspan="kolom.length + 1" class="px-6 py-12 text-center">
@@ -89,18 +82,13 @@ const kelas = {
                         </td>
                     </tr>
 
-                    <!-- Data Baris -->
                     <tr v-for="l in aktifTerbatas" v-else :key="l._id" class="group">
-
-                        <!-- Sticky Kolom Kiri (Lapangan) -->
-                        <!-- Ditambahkan shadow agar terlihat memisahkan diri saat di-scroll -->
                         <td
                             class="sticky left-0 z-20 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-6 py-3 border-r border-[#E1E8F0] transition-colors shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
                             <p class="text-[13px] font-bold text-[#142744] whitespace-nowrap">{{ l.nama }}</p>
                             <p class="text-[11px] text-[#65758B] mt-0.5 whitespace-nowrap">{{ l.jenis_id?.nama }}</p>
                         </td>
 
-                        <!-- Slot Jam -->
                         <td v-for="k in kolom" :key="k"
                             class="bg-[#F8FAFC] px-1 py-3 text-center group-hover:bg-[#F1F5F9] transition-colors">
                             <span v-if="statusDi(l, k)"
@@ -118,7 +106,6 @@ const kelas = {
 </template>
 
 <style scoped>
-/* Kustomisasi Scrollbar agar lebih tipis dan elegan */
 .custom-scrollbar::-webkit-scrollbar {
     height: 8px;
 }

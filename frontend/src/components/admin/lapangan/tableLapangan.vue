@@ -81,19 +81,18 @@ function gambarUrl(gambar) {
 <template>
     <section class="flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xs">
 
-        <!-- AREA TABEL YANG BISA DI-SCROLL -->
         <div class="table-scrollbar max-h-[calc(100vh-320px)] overflow-auto">
             <table class="w-full min-w-0 table-fixed border-collapse text-left text-xs">
 
                 <colgroup>
                     <col style="width: 5%" />
                     <col style="width: 10%" />
-                    <col style="width: 14%" />
-                    <col style="width: 10%" />
-                    <col style="width: 10%" />
-                    <col style="width: 10%" />
-                    <col style="width: 12%" />
-                    <col style="width: 10%" />
+                    <col style="width: 18%" />
+                    <col style="width: 8%" />
+                    <col style="width: 8%" />
+                    <col style="width: 8%" />
+                    <col style="width: 9%" />
+                    <col style="width: 8%" />
                     <col style="width: 9%" />
                 </colgroup>
 
@@ -138,12 +137,10 @@ function gambarUrl(gambar) {
                     <template v-else>
                         <tr v-for="(item, index) in lapangan" :key="item._id ?? item.id"
                             class="transition-colors hover:bg-gray-50">
-                            <!-- NO -->
                             <td class="px-4 py-3 text-gray-500">
                                 {{ infoRentang.mulai + index }}
                             </td>
 
-                            <!-- GAMBAR -->
                             <td class="px-2 py-4">
                                 <div
                                     class="relative h-12 w-16 overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
@@ -160,32 +157,26 @@ function gambarUrl(gambar) {
                                 </div>
                             </td>
 
-                            <!-- NAMA -->
                             <td class="break-words px-2 py-3 font-semibold text-gray-800">
                                 {{ item.nama }}
                             </td>
 
-                            <!-- JENIS -->
                             <td class="break-words px-2 py-3 text-gray-600">
                                 {{ item.jenis_id?.nama ?? item.jenis?.nama ?? item.jenis ?? '-' }}
                             </td>
 
-                            <!-- JAM BUKA -->
                             <td class="px-2 py-3 text-gray-600">
                                 {{ item.jam_buka }}
                             </td>
 
-                            <!-- JAM TUTUP -->
                             <td class="px-2 py-3 text-gray-600">
                                 {{ item.jam_tutup }}
                             </td>
 
-                            <!-- MULAI LAMPU -->
                             <td class="px-2 py-3 text-gray-600">
                                 {{ item.jam_mulai_lampu }}
                             </td>
 
-                            <!-- STATUS -->
                             <td class="px-2 py-3">
                                 <span :class="[
                                     'inline-flex rounded-full px-2 py-1 text-[10px] font-semibold',
@@ -195,7 +186,6 @@ function gambarUrl(gambar) {
                                 </span>
                             </td>
 
-                            <!-- AKSI -->
                             <td class="px-2 py-3">
                                 <div class="flex items-center justify-center gap-1">
                                     <Button type="button" size="icon" variant="outline" title="Edit lapangan"
@@ -213,16 +203,13 @@ function gambarUrl(gambar) {
                             </td>
                         </tr>
                     </template>
-
                 </tbody>
             </table>
         </div>
 
-        <!-- PAGINATION FOOTER -->
         <div v-if="!loading && infoRentang.total > 0"
             class="flex shrink-0 flex-col items-center justify-between gap-4 border-t border-gray-100 bg-white px-6 py-4 sm:flex-row">
 
-            <!-- INFO DATA -->
             <p class="text-xs text-gray-500">
                 Menampilkan
 
@@ -245,10 +232,7 @@ function gambarUrl(gambar) {
                 lapangan
             </p>
 
-            <!-- TOMBOL PAGINATION -->
             <div class="flex items-center gap-1.5">
-
-                <!-- SEBELUMNYA -->
                 <Button type="button" variant="outline" size="sm"
                     class="h-8 rounded-lg border-[#dfe3e8] px-2.5 text-xs font-semibold text-gray-700 disabled:opacity-40"
                     :disabled="halamanSaatIni <= 1" @click="
@@ -262,7 +246,6 @@ function gambarUrl(gambar) {
                     Sebelumnya
                 </Button>
 
-                <!-- NOMOR HALAMAN -->
                 <button v-for="nomor in totalHalaman" :key="nomor" type="button"
                     class="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-semibold transition-colors"
                     :class="halamanSaatIni === nomor
@@ -274,7 +257,6 @@ function gambarUrl(gambar) {
                     {{ nomor }}
                 </button>
 
-                <!-- BERIKUTNYA -->
                 <Button type="button" variant="outline" size="sm"
                     class="h-8 rounded-lg border-[#dfe3e8] px-2.5 text-xs font-semibold text-gray-700 disabled:opacity-40"
                     :disabled="halamanSaatIni >= totalHalaman" @click="
@@ -287,9 +269,7 @@ function gambarUrl(gambar) {
 
                     <ChevronRight :size="15" class="ml-0.5" />
                 </Button>
-
             </div>
         </div>
-
     </section>
 </template>

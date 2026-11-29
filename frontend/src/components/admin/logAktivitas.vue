@@ -94,8 +94,6 @@ function formatKodeBooking(booking) {
                 </thead>
 
                 <tbody class="divide-y divide-gray-100">
-
-                    <!-- Loading -->
                     <template v-if="loading && aktivitas.length === 0">
                         <tr v-for="n in 5" :key="n" class="animate-pulse">
                             <td v-for="i in 5" :key="i" class="px-4 py-5">
@@ -104,7 +102,6 @@ function formatKodeBooking(booking) {
                         </tr>
                     </template>
 
-                    <!-- Empty State -->
                     <tr v-else-if="aktivitas.length === 0">
                         <td colspan="5" class="px-6 py-16 text-center">
                             <div class="flex flex-col items-center">
@@ -121,7 +118,6 @@ function formatKodeBooking(booking) {
                         </td>
                     </tr>
 
-                    <!-- Data -->
                     <tr v-for="(item, index) in aktivitas" v-else :key="item._id"
                         class="transition-colors hover:bg-gray-50/80">
                         <td class="px-4 py-4 text-center font-medium text-gray-400 sm:px-6">
@@ -155,7 +151,6 @@ function formatKodeBooking(booking) {
             </table>
         </div>
 
-        <!-- Pagination -->
         <div v-if="!loading && infoRentang.total > 0"
             class="flex shrink-0 flex-col items-center justify-between gap-4 border-t border-gray-100 bg-white px-6 py-4 sm:flex-row">
             <p class="text-xs text-gray-500">

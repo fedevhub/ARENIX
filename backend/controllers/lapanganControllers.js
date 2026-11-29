@@ -59,10 +59,8 @@ const createLapangan = async (req, res) => {
       status,
     } = req.body;
 
-    // File gambar berasal dari req.file
     const gambar = req.file ? req.file.filename : null;
 
-    // Validasi semua field
     if (
       !nama ||
       !jenis_id ||
@@ -78,7 +76,6 @@ const createLapangan = async (req, res) => {
       });
     }
 
-    // Pastikan jenis benar-benar ada
     const jenis = await Jenis.findById(jenis_id);
 
     if (!jenis) {
@@ -116,7 +113,6 @@ const createLapangan = async (req, res) => {
 
 module.exports = {
   createLapangan,
-  // fungsi controller lainnya tetap tambahkan di sini
 };
 
 

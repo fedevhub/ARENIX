@@ -105,7 +105,6 @@ const lapanganDitampilkan = computed(() => {
                 String(value ?? '').toLowerCase().includes(query)
             )
 
-        // Filter berdasarkan ID jenis dari koleksi jenis
         const idJenisLapangan =
             lapangan.jenis_id?._id ??
             lapangan.jenis_id ??
@@ -320,8 +319,6 @@ onMounted(() => {
 
 <template>
     <main class="min-h-full bg-[#F4F6F8] p-4 sm:p-6 md:p-8" style="font-family: 'DM Sans', Arial, sans-serif">
-
-        <!-- HEADER -->
         <div>
             <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#142744] md:text-4xl">
                 Kelola Lapangan
@@ -338,7 +335,6 @@ onMounted(() => {
             </div>
         </div>
 
-        <!-- TOOLBAR -->
         <div class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
 
             <div class="relative w-full max-w-[280px]">
@@ -354,7 +350,6 @@ onMounted(() => {
                 </button>
             </div>
 
-            <!-- FILTER JENIS -->
             <div class="relative">
                 <select v-model="filterJenis" :disabled="loadingJenis"
                     class="h-10 w-44 appearance-none rounded-[10px] border border-slate-200 bg-white pl-3 pr-9 text-sm text-slate-600 outline-none focus:border-[#142744] disabled:cursor-wait disabled:opacity-60">
@@ -367,7 +362,6 @@ onMounted(() => {
                     class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
             </div>
 
-            <!-- TAMBAH DATA -->
             <Button
                 class="ml-auto h-10 rounded-[10px] bg-[#FF9638] px-6 text-sm font-bold text-white shadow-none hover:bg-[#FF8C24]"
                 @click="tambahLapangan">
@@ -375,21 +369,18 @@ onMounted(() => {
             </Button>
         </div>
 
-        <!-- ERROR ALERT -->
         <div v-if="errorMessage" role="alert"
             class="mt-6 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <AlertCircle :size="20" class="shrink-0" />
             <span>{{ errorMessage }}</span>
         </div>
 
-        <!-- TABEL LAPANGAN -->
         <div class="mt-6">
             <tableLapangan :lapangan="lapanganPaginasi" :loading="loading" :halaman-saat-ini="halamanSaatIni"
                 :total-halaman="totalHalaman" :info-rentang="infoRentangData" @edit="editLapangan"
                 @delete="hapusLapangan" @ganti-halaman="halamanSaatIni = $event" />
         </div>
 
-        <!-- MODAL FORM -->
         <formLapangan v-model:open="formTerbuka" :lapangan="lapanganDipilih" :jenis-options="daftarJenis"
             :loading="simpanLoading" @save="simpanFormLapangan" />
 

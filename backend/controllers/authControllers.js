@@ -78,7 +78,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Cari pengguna
         const user = await User.findOne({ username });
 
         if (!user) {
@@ -88,7 +87,6 @@ const login = async (req, res) => {
             });
         }
 
-        // Periksa password
         const isMatch = await bcrypt.compare(
             password,
             user.password
@@ -105,7 +103,6 @@ const login = async (req, res) => {
             throw new Error('JWT_SECRET belum diatur');
         }
 
-        // Buat token
         const token = jwt.sign(
             {
                 id: user._id,

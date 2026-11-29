@@ -69,29 +69,21 @@ onMounted(() => {
 
 <template>
     <div class="min-h-full px-4 pb-10 pt-10 md:px-10 md:pt-8">
-
-        <!-- Header -->
         <headerHalaman judul="Dashboard Petugas" subjudul="Ringkasan operasional lapangan dan booking hari ini" />
 
-        <!-- Error -->
         <div v-if="error" role="alert"
             class="mt-5 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
             <AlertCircle :size="18" class="shrink-0" />
             {{ error }}
         </div>
 
-        <!-- Statistik -->
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-4 xl:grid-cols-4">
             <cardStatistik label="Total Booking" :nilai="totalBooking" />
-
             <cardStatistik label="Menunggu Pembayaran" :nilai="menungguBayar" />
-
             <cardStatistik label="Lapangan Aktif" :nilai="lapanganAktif" />
-
             <cardStatistik label="Booking Selesai" :nilai="bookingSelesai" />
         </div>
 
-        <!-- Booking Terdekat -->
         <section
             class="mt-5 overflow-hidden rounded-3xl border border-[#E1E8F0] bg-white shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
             <div class="flex flex-wrap items-center justify-between gap-3 px-6 pb-4 pt-6">
@@ -111,6 +103,5 @@ onMounted(() => {
                 @struk="(b) => router.push(`/petugas/booking/${b._id}/struk`)" @konfirmasi="aksi.konfirmasi"
                 @selesai="aksi.selesai" @batal="aksi.batal" />
         </section>
-
     </div>
 </template>

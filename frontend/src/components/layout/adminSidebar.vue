@@ -6,7 +6,6 @@ import { LogOut, Menu, User, X } from 'lucide-vue-next'
 const route = useRoute()
 const router = useRouter()
 
-// Ubah `to` kalau path di router kamu berbeda
 const menus = [
     { label: 'Dashboard', to: '/admin/dashboard' },
     { label: 'Pengguna', to: '/admin/pengguna' },
@@ -54,7 +53,6 @@ function tutupMenu() {
     <button v-if="mobileTerbuka" type="button" aria-label="Tutup menu"
         class="fixed inset-0 z-40 bg-slate-950/40 lg:hidden" @click="tutupMenu" />
 
-    <!-- Lebar w-58 (232px) = sama dengan ml-58 di adminLayout.vue -->
     <aside class="fixed inset-y-0 left-0 z-50 flex w-58 -translate-x-full flex-col bg-[#142B4D] transition-transform duration-200 lg:translate-x-0"
         :class="mobileTerbuka ? 'translate-x-0' : ''">
         <button type="button" aria-label="Tutup menu admin"
@@ -62,7 +60,7 @@ function tutupMenu() {
             @click="tutupMenu">
             <X class="size-5" />
         </button>
-        <!-- Brand -->
+
         <div class="h-20 shrink-0 px-6 pt-5">
             <h1 class="text-2xl font-extrabold leading-none text-white">ARENIX</h1>
             <p class="mt-1.5 pl-1 text-[8px] font-semibold uppercase leading-none tracking-wide text-[#AFC4DF]">
@@ -71,7 +69,6 @@ function tutupMenu() {
         </div>
         <div class="mx-5 border-t border-[#34506F]" />
 
-        <!-- Menu -->
         <nav class="mt-3 flex flex-col gap-2 pl-4 pr-3.5" aria-label="Menu admin">
             <RouterLink v-for="menu in menus" :key="menu.to" :to="menu.to"
                 :aria-current="isActive(menu.to) ? 'page' : undefined"
@@ -84,7 +81,6 @@ function tutupMenu() {
             </RouterLink>
         </nav>
 
-        <!-- User + Logout -->
         <div class="mt-auto px-5 pb-6">
             <div class="mb-4 border-t border-[#34506F]" />
             <div class="flex h-14 items-center gap-2.5 rounded-xl bg-white px-3">

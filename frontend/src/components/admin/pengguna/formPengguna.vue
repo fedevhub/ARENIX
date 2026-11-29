@@ -89,18 +89,15 @@ function simpanPengguna() {
     <Dialog :open="open" @update:open="emit('update:open', $event)">
         <DialogContent class="w-[85vw] sm:max-w-[550px] gap-0 overflow-hidden rounded-[24px] border border-gray-300 p-0"
             :show-close-button="false" @open-auto-focus="(event) => event.preventDefault()">
-            <!-- Header -->
             <DialogHeader class="flex flex-row items-center justify-between border-b border-gray-300 px-8 py-4">
                 <DialogTitle class="text-2xl font-black text-black">
                     {{ isEditMode ? 'Edit Pengguna' : 'Tambah Pengguna' }}
                 </DialogTitle>
             </DialogHeader>
 
-            <!-- Form -->
             <form @submit.prevent="simpanPengguna">
                 <div class="grid grid-cols-1 gap-3 p-8">
 
-                    <!-- Nama Lengkap -->
                     <div>
                         <label for="nama" class="mb-2 block text-sm font-medium text-gray-800">
                             Nama Lengkap
@@ -111,7 +108,6 @@ function simpanPengguna() {
                             :disabled="loading" />
                     </div>
 
-                    <!-- Username -->
                     <div>
                         <label for="username" class="mb-2 block text-sm font-medium text-gray-800">
                             Username
@@ -122,7 +118,6 @@ function simpanPengguna() {
                             :disabled="loading" />
                     </div>
 
-                    <!-- Password -->
                     <div>
                         <label for="password" class="mb-2 block text-sm font-medium text-gray-800">
                             Password
@@ -153,7 +148,6 @@ function simpanPengguna() {
                         </div>
                     </div>
 
-                    <!-- Nomor HP -->
                     <div>
                         <label for="no_hp" class="mb-2 block text-sm font-medium text-gray-800">
                             Nomor HP
@@ -164,7 +158,6 @@ function simpanPengguna() {
                             :disabled="loading" />
                     </div>
 
-                    <!-- Role -->
                     <div>
                         <label for="role" class="mb-2 block text-sm font-medium text-gray-800">
                             Role
@@ -193,7 +186,6 @@ function simpanPengguna() {
                     </div>
                 </div>
 
-                <!-- Footer -->
                 <DialogFooter class="flex flex-row justify-end gap-3 border-t border-gray-200 px-8 py-4">
                     <Button type="button" variant="outline" class="gap-2" :disabled="loading" @click="tutupModal">
                         <ArrowLeft :size="18" />

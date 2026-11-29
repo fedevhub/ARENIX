@@ -92,7 +92,6 @@ onMounted(() => muatAwal({
 
         <div v-else-if="lapangan" class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_400px]">
             <div class="space-y-6">
-                <!-- Jadwal + slot dalam satu kartu -->
                 <div class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                     <pilihTanggal tertanam :model-value="tanggal" :tarif-lapangan="tarifLapangan"
                         @update:model-value="gantiTanggal" />
@@ -101,7 +100,6 @@ onMounted(() => muatAwal({
                         :loading="loadingJadwal" :harga-per-jam="hargaHari(tarifLapangan, tanggal)" />
                 </div>
 
-                <!-- Data penyewa -->
                 <section
                     class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
                     <h2 class="text-2xl font-semibold text-[#142744]">Data penyewa</h2>

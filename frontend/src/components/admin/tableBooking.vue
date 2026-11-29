@@ -27,7 +27,7 @@ const bookingTerbaru = computed(() => props.items.slice(0, 5))
         </div>
 
         <div class="mt-4 overflow-x-auto">
-            <table class="w-full min-w-[480px] text-left text-sm">
+            <table class="w-full min-w-[400px] text-left text-sm">
                 <thead>
                     <tr class="bg-[#F1F5F9] text-xs font-semibold text-[#64748B]">
                         <th class="rounded-l-md px-3 py-3">Kode</th>

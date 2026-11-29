@@ -60,7 +60,6 @@ onMounted(muat)
 
         <div v-else-if="booking"
             class="rounded-[32px] border border-[#E1E8F0] bg-white p-8 shadow-[0_2px_8px_rgba(20,39,68,0.04)] sm:p-10">
-            <!-- Header -->
             <div class="text-center">
                 <span class="mx-auto flex size-[76px] items-center justify-center rounded-full bg-[#E3F5EC]">
                     <span class="flex size-[52px] items-center justify-center rounded-full bg-[#10B981]">
@@ -75,7 +74,6 @@ onMounted(muat)
                 </p>
             </div>
 
-            <!-- Kode booking -->
             <div class="mt-7 flex items-start justify-between gap-3 rounded-2xl bg-[#F0F3F8] px-6 py-5">
                 <div>
                     <p class="text-[11px] font-bold uppercase text-[#65758B]">Kode Booking</p>
@@ -84,7 +82,6 @@ onMounted(muat)
                 <statusBadge :status="booking.status" class="mt-2" />
             </div>
 
-            <!-- Rincian -->
             <dl class="mt-6 space-y-3.5 text-sm">
                 <div class="flex justify-between gap-4">
                     <dt class="text-[#65758B]">Lapangan</dt>
@@ -114,7 +111,6 @@ onMounted(muat)
                     }}</span>
             </div>
 
-            <!-- Langkah selanjutnya -->
             <div v-if="booking.status === 'Menunggu'"
                 class="mt-6 flex gap-4 rounded-2xl border border-[#FBD9B5] bg-[#FFF1E3] p-5">
                 <Wallet :size="20" class="mt-0.5 shrink-0 text-[#C2570C]" />
@@ -127,8 +123,7 @@ onMounted(muat)
                 </div>
             </div>
 
-            <!-- Aksi -->
-            <div class="mt-6 space-y-3">
+            <div class="mt-3 space-y-3">
                 <button type="button"
                     class="h-12 w-full rounded-xl bg-[#FF9638] px-5 text-sm font-bold text-white transition-colors hover:bg-[#FF8C24]"
                     @click="router.push(`/penyewa/booking/${id}`)">

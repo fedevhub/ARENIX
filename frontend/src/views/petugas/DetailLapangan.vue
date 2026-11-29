@@ -54,7 +54,6 @@ onMounted(() => muatAwal())
             </div>
 
             <div class="mt-6 grid gap-6 lg:grid-cols-[400px_1fr]">
-                <!-- Kiri: informasi + tarif -->
                 <div class="space-y-6">
                     <section class="overflow-hidden rounded-2xl border border-[#E1E8F0] bg-white">
                         <div class="h-52 bg-slate-100">
@@ -90,7 +89,6 @@ onMounted(() => muatAwal())
                     <tabelTarif :tarif-lapangan="tarifLapangan" :jam-mulai-lampu="lapangan.jam_mulai_lampu" />
                 </div>
 
-                <!-- Kanan: jadwal -->
                 <div class="space-y-6">
                     <p v-if="!aktif"
                         class="rounded-2xl border border-[#FDE2C3] bg-[#FFF3E7] p-5 text-sm font-semibold text-[#B45309]">

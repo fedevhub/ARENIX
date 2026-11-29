@@ -5,7 +5,6 @@ defineProps({
     status: { type: String, default: '' },
 })
 
-// Warna sesuai desain Figma
 const kelas = {
     Menunggu: 'bg-[#FFF1E3] text-[#C2570C]',
     Dikonfirmasi: 'bg-[#E7F8EF] text-[#0E7C47]',

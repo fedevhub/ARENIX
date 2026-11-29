@@ -61,7 +61,6 @@ function logout() {
             : 'border-b border-transparent bg-transparent'
     ]">
         <div class="mx-auto flex h-16 max-w-[1200px] items-center px-6 lg:px-8">
-            <!-- Brand -->
             <RouterLink to="/" class="block shrink-0">
                 <p class="text-xl font-extrabold leading-none transition-colors duration-300"
                     :class="scrolled ? 'text-[#142744]' : 'text-white'">
@@ -73,10 +72,9 @@ function logout() {
                 </p>
             </RouterLink>
 
-            <!-- Menu Tengah -->
             <nav class="absolute left-1/2 hidden h-full -translate-x-1/2 items-center gap-8 lg:flex"
                 aria-label="Menu utama">
-                <!-- Beranda -->
+
                 <RouterLink to="/"
                     class="relative flex h-full items-center text-sm font-semibold transition-colors duration-300"
                     :class="menuAktif('beranda')
@@ -87,7 +85,6 @@ function logout() {
                         class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#FF9638]" />
                 </RouterLink>
 
-                <!-- Lapangan -->
                 <RouterLink to="/lapangan"
                     class="relative flex h-full items-center text-sm font-semibold transition-colors duration-300"
                     :class="menuAktif('lapangan')
@@ -98,7 +95,6 @@ function logout() {
                         class="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#FF9638]" />
                 </RouterLink>
 
-                <!-- Riwayat -->
                 <RouterLink v-if="login" to="/penyewa/riwayat"
                     class="relative flex h-full items-center text-sm font-semibold transition-colors duration-300"
                     :class="menuAktif('riwayat')
@@ -110,7 +106,6 @@ function logout() {
                 </RouterLink>
             </nav>
 
-            <!-- Kanan: Tamu (Belum Login) -->
             <div v-if="!login" class="ml-auto flex items-center gap-2.5">
                 <RouterLink :to="{ path: '/login', query: { redirect: route.fullPath } }"
                     class="flex h-10 items-center rounded-lg px-5 text-sm font-semibold transition-colors duration-300"
@@ -125,7 +120,6 @@ function logout() {
                 </RouterLink>
             </div>
 
-            <!-- Kanan: Sudah Login -->
             <div v-else
                 class="ml-auto flex items-center gap-2.5 rounded-xl border py-1.5 pl-2 pr-3 transition-colors duration-300"
                 :class="scrolled

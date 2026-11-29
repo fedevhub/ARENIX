@@ -38,7 +38,7 @@ onMounted(muat)
             Tidak ada lapangan yang cocok.
         </p>
 
-        <div v-else class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div v-else class="mt-6 grid gap-6 sm:grid-cols-3 xl:grid-cols-3">
             <cardLapangan v-for="l in tampil" :key="l._id" :lapangan="l" label-booking="+ Sewa"
                 @detail="router.push(`/petugas/lapangan/${l._id}`)"
                 @booking="router.push(`/petugas/booking/baru/${l._id}`)" />

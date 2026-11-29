@@ -36,7 +36,6 @@ const loading = ref(daftarJenis.value.length === 0)
 const errorMessage = ref('')
 const pencarian = ref('')
 
-// Pagination State
 const halamanSaatIni = ref(1)
 const itemPerHalaman = ref(8)
 
@@ -185,7 +184,6 @@ onMounted(ambilJenis)
 
 <template>
     <main class="min-h-full bg-[#F4F6F8] p-4 sm:p-6 md:p-8" style="font-family: 'DM Sans', Arial, sans-serif">
-        <!-- Header -->
         <div>
             <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#142744] md:text-4xl">
                 Kelola Jenis Lapangan
@@ -196,7 +194,6 @@ onMounted(ambilJenis)
             </div>
         </div>
 
-        <!-- Toolbar: cari + filter + tambah -->
         <div class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4">
             <div class="relative w-full max-w-[280px]">
                 <Search :size="16" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />

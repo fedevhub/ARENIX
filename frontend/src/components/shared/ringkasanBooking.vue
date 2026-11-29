@@ -35,8 +35,6 @@ const statusLampu = computed(() => {
 <template>
     <aside class="rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
         <h2 class="text-xl font-semibold text-[#142744]">Ringkasan booking</h2>
-
-        <!-- Lapangan -->
         <div class="mt-5 flex items-center gap-4">
             <div class="size-[70px] shrink-0 overflow-hidden rounded-xl bg-slate-100">
                 <img v-if="lapangan?.gambar" :src="gambarUrl(lapangan.gambar)" :alt="lapangan?.nama"
@@ -53,7 +51,6 @@ const statusLampu = computed(() => {
 
         <div class="my-5 border-t border-[#EEF2F7]" />
 
-        <!-- Tanggal & jam -->
         <dl class="space-y-4 text-sm">
             <div>
                 <dt class="text-xs text-[#65758B]">Tanggal</dt>
@@ -73,7 +70,6 @@ const statusLampu = computed(() => {
 
         <div class="my-5 border-t border-[#EEF2F7]" />
 
-        <!-- Lampu -->
         <div>
             <p class="text-sm font-bold text-[#142744]">Penggunaan lampu</p>
             <div class="mt-2 flex h-11 items-center rounded-xl border border-[#E1E8F0] bg-[#F4F6F8] px-4 text-sm font-medium text-[#65758B]">
@@ -84,7 +80,6 @@ const statusLampu = computed(() => {
 
         <div class="my-5 border-t border-[#EEF2F7]" />
 
-        <!-- Rincian -->
         <dl class="space-y-2 text-xs">
             <div class="flex justify-between gap-4">
                 <dt class="text-[#65758B]">Sewa {{ durasi }} jam × {{ rupiah(biaya.hargaDasar) }}</dt>

@@ -6,9 +6,9 @@ import { useRoute } from 'vue-router'
 const props = defineProps({
     judul: { type: String, required: true },
     teks: { type: String, default: '' },
-    ikon: { type: String, default: 'lock' }, // 'lock' | 'info'
-    kompak: { type: Boolean, default: false }, // satu baris, tombol lebih kecil
-    gelap: { type: Boolean, default: false }, // latar navy besar
+    ikon: { type: String, default: 'lock' },
+    kompak: { type: Boolean, default: false }, 
+    gelap: { type: Boolean, default: false }, 
 })
 
 const route = useRoute()

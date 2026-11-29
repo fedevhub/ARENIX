@@ -43,19 +43,16 @@ const BASE_URL = API_URL.replace(/\/api\/?$/, '')
 function gambarUrl(gambar) {
     if (!gambar) return ''
 
-    // Jika sudah berupa URL lengkap
     if (/^https?:\/\//i.test(gambar)) {
         return gambar
     }
 
     const path = gambar.replace(/\\/g, '/').replace(/^\/+/, '')
 
-    // Jika sudah memiliki folder uploads
     if (path.startsWith('uploads/')) {
         return `${BASE_URL}/${path}`
     }
 
-    // Jika hanya nama file
     return `${BASE_URL}/uploads/lapangan/${path}`
 }
 
@@ -200,7 +197,7 @@ function simpanLapangan() {
         <DialogContent
             class="w-[90vw] sm:max-w-[700px] gap-0 overflow-hidden rounded-[24px] border border-gray-300 p-0"
             border-gray-300 p-0 :show-close-button="false" @open-auto-focus="(event) => event.preventDefault()">
-            <!-- Header -->
+
             <DialogHeader class="flex flex-row items-center justify-between border-b border-gray-300 px-8 py-5">
                 <DialogTitle class="text-2xl font-black text-black">
                     {{ isEditMode ? 'Edit Lapangan' : 'Tambah Lapangan' }}
@@ -210,7 +207,6 @@ function simpanLapangan() {
             <form @submit.prevent="simpanLapangan">
                 <div class="grid grid-cols-1 gap-x-10 gap-y-4 px-8 py-5 sm:grid-cols-2">
 
-                    <!-- Nama Lapangan -->
                     <div class="min-w-0">
                         <label for="nama" class="mb-2 block text-sm font-medium text-gray-800">
                             Nama Lapangan <span class="text-red-600">*</span>
@@ -220,7 +216,6 @@ function simpanLapangan() {
                             class="!h-10 w-full rounded-lg" required :disabled="loading" />
                     </div>
 
-                    <!-- Jenis Lapangan -->
                     <div class="min-w-0">
                         <label for="jenis" class="mb-2 block text-sm font-medium text-gray-800">
                             Jenis Lapangan <span class="text-red-600">*</span>
@@ -239,7 +234,6 @@ function simpanLapangan() {
                         </Select>
                     </div>
 
-                    <!-- Jam Buka -->
                     <div class="min-w-0">
                         <label for="jam_buka" class="mb-2 block text-sm font-medium text-gray-800">
                             Jam Buka <span class="text-red-600">*</span>
@@ -249,7 +243,6 @@ function simpanLapangan() {
                             required :disabled="loading" />
                     </div>
 
-                    <!-- Jam Tutup -->
                     <div class="min-w-0">
                         <label for="jam_tutup" class="mb-2 block text-sm font-medium text-gray-800">
                             Jam Tutup <span class="text-red-600">*</span>
@@ -259,7 +252,6 @@ function simpanLapangan() {
                             required :disabled="loading" />
                     </div>
 
-                    <!-- Jam Nyala Lampu -->
                     <div class="min-w-0">
                         <label for="jam_mulai_lampu" class="mb-2 block text-sm font-medium text-gray-800">
                             Jam Nyala Lampu <span class="text-red-600">*</span>
@@ -269,7 +261,6 @@ function simpanLapangan() {
                             class="!h-10 w-full rounded-lg" required :disabled="loading" />
                     </div>
 
-                    <!-- Status -->
                     <div class="min-w-0">
                         <label for="status" class="mb-2 block text-sm font-medium text-gray-800">
                             Status <span class="text-red-600">*</span>
@@ -287,7 +278,6 @@ function simpanLapangan() {
                         </Select>
                     </div>
 
-                    <!-- Gambar Upload - Kolom Kiri -->
                     <div class="min-w-0">
                         <label class="mb-2 block text-sm font-medium text-gray-800">
                             Gambar <span class="text-red-600">*</span>
@@ -330,7 +320,6 @@ function simpanLapangan() {
                     </div>
                 </div>
 
-                <!-- Footer -->
                 <DialogFooter class="flex flex-row justify-end gap-3 border-t border-gray-200 px-8 py-4">
                     <Button type="button" variant="outline" class="gap-2" :disabled="loading" @click="tutupModal">
                         <ArrowLeft :size="18" />

@@ -13,7 +13,6 @@ const { authorizeRole } = require('../middleware/authMiddleware');
 router.use(authMiddleware);
 router.use(authorizeRole('admin'));
 
-// Format tanggal menjadi YYYY-MM-DD
 const dateKey = (date) => {
     const d = new Date(date);
 
@@ -24,7 +23,6 @@ const dateKey = (date) => {
     return `${year}-${month}-${day}`;
 };
 
-// GET /api/dashboard/data
 router.get('/data', async (req, res) => {
     try {
         const [
@@ -59,14 +57,12 @@ router.get('/data', async (req, res) => {
                 .lean()
         ]);
 
-        // Total pendapatan
         const totalPendapatan = semuaBooking.reduce(
             (total, booking) =>
                 total + Number(booking.total_biaya || 0),
             0
         );
 
-        // Booking mingguan: 7 hari terakhir
         const bookingMingguan = [];
 
         const hariIni = new Date();
@@ -102,7 +98,6 @@ router.get('/data', async (req, res) => {
             });
         }
 
-        // Pendapatan bulanan: 6 bulan terakhir
         const pendapatanBulanan = [];
 
         const sekarang = new Date();
@@ -148,7 +143,6 @@ router.get('/data', async (req, res) => {
             });
         }
 
-        // Format booking terbaru
         const dataBookingTerbaru = bookingTerbaru.map((booking) => ({
             id: booking._id,
             kode: `ARENIX-${String(booking._id).slice(-6).toUpperCase()}`,
@@ -161,7 +155,6 @@ router.get('/data', async (req, res) => {
             status: booking.status
         }));
 
-        // Format aktivitas terbaru
         const dataAktivitas = aktivitasTerbaru.map((aktivitas) => ({
             id: aktivitas._id,
             aksi: aktivitas.aksi,

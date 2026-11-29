@@ -2,16 +2,14 @@
 import { computed } from 'vue'
 import { ArrowRight, CheckCircle2, Clock, ShieldCheck, Sparkles } from 'lucide-vue-next'
 
-// --- IMPORT GAMBAR DARI FOLDER ASSETS ---
 import bgImage from '../../assets/bg login-register.png'
-import cardImage from '../../assets/hero.png' // Sesuaikan dengan nama file di folder assets Anda
+import cardImage from '../../assets/hero.png' 
 
 const props = defineProps({
     login: { type: Boolean, default: false },
     daftar: { type: Array, default: () => [] },
 })
 
-// Gunakan variabel hasil import tadi
 const fileBackground = bgImage
 const fileCardKanan = cardImage
 
@@ -33,19 +31,15 @@ const keunggulan = [
             <div class="absolute inset-0 bg-gradient-to-t from-[#081120]/80 via-transparent to-[#081120]/40" />
         </div>
 
-        <div
-            class="relative mx-auto grid max-w-[1200px] items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
+        <div class="relative mx-auto grid max-w-[1200px] items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
 
-            <!-- Kolom Kiri -->
             <div class="flex flex-col items-start">
-                <!-- Badge -->
                 <div
                     class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-[#FFB36B] backdrop-blur-md">
                     <Sparkles class="size-3.5" />
                     <span>Reservasi Arena Olahraga</span>
                 </div>
-
-                <!-- Headline -->
+>
                 <h1
                     class="mt-6 text-[36px] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
                     Main lebih seru,
@@ -59,7 +53,6 @@ const keunggulan = [
                     Praktis, transparan, dan langsung siap bertanding.
                 </p>
 
-                <!-- Tombol Aksi -->
                 <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
                     <RouterLink to="/lapangan"
                         class="group inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-[#FF9638] px-7 text-sm font-bold text-[#1A1206] transition-colors hover:bg-[#FFA64D]">
@@ -77,7 +70,6 @@ const keunggulan = [
                     </RouterLink>
                 </div>
 
-                <!-- Keunggulan -->
                 <div class="mt-9 flex w-full flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6">
                     <div v-for="item in keunggulan" :key="item.teks"
                         class="flex items-center gap-2 text-xs font-medium text-[#B7C6DC] sm:text-[13px]">
@@ -90,13 +82,9 @@ const keunggulan = [
             <div class="relative mx-auto w-full max-w-[480px] lg:max-w-none">
                 <div class="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-2 shadow-2xl shadow-black/50 backdrop-blur-md">
                     <div class="relative h-[280px] overflow-hidden rounded-xl sm:h-[360px] lg:h-[420px]">
-
-                        <!-- Menggunakan file card statis -->
                         <img :src="fileCardKanan" alt="Lapangan Arenix" class="h-full w-full object-cover" />
-
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
 
-                        <!-- Info di dalam kartu -->
                         <div
                             class="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border border-white/15 bg-black/40 px-4 py-3 backdrop-blur-md">
                             <div>
@@ -109,8 +97,7 @@ const keunggulan = [
                         </div>
                     </div>
                 </div>
-
-                <!-- Floating badge: instan -->
+>
                 <div
                     class="absolute -right-3 bottom-6 flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#0F1F38]/80 px-3.5 py-2.5 shadow-lg shadow-black/40 backdrop-blur-md sm:-right-5">
                     <div class="flex size-8 items-center justify-center rounded-lg bg-emerald-400/15">

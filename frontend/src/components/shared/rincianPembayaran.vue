@@ -5,7 +5,7 @@ import { rupiah } from '@/lib/format'
 const props = defineProps({
     booking: { type: Object, required: true },
     labelTotal: { type: String, default: 'Total Tagihan' },
-    ringkas: { type: Boolean, default: false }, // tampilan penyewa: 2 baris + kotak total
+    ringkas: { type: Boolean, default: false }, 
 })
 
 const r = computed(() => props.booking.rincian ?? {})
@@ -14,7 +14,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
 </script>
 
 <template>
-    <!-- Tampilan ringkas (sesuai Figma penyewa) -->
     <div v-if="ringkas">
         <dl class="space-y-3 text-sm">
             <div class="flex justify-between gap-4">
@@ -38,7 +37,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
         </div>
     </div>
 
-    <!-- Tampilan lengkap (asli) -->
     <dl v-else class="space-y-3 text-sm">
         <div class="flex justify-between gap-4">
             <dt class="text-[#65758B]">Tarif Lapangan ({{ r.tipe_hari ?? '-' }})</dt>

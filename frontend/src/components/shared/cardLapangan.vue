@@ -16,7 +16,6 @@ const aktif = computed(() => props.lapangan.status === 'Aktif')
 <template>
     <article
         class="flex flex-col rounded-3xl border border-[#E1E8F0] bg-white p-3.5 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">
-        <!-- Gambar -->
         <div class="relative h-[170px] overflow-hidden rounded-2xl bg-slate-100">
             <img v-if="lapangan.gambar" :src="gambarUrl(lapangan.gambar)" :alt="lapangan.nama"
                 class="h-full w-full object-cover" />
@@ -32,7 +31,6 @@ const aktif = computed(() => props.lapangan.status === 'Aktif')
             </span>
         </div>
 
-        <!-- Isi -->
         <div class="flex flex-1 flex-col px-0.5 pt-4">
             <div class="flex items-center justify-between gap-2">
                 <span v-if="lapangan.jenis_id?.nama"

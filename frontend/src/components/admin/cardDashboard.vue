@@ -35,7 +35,7 @@ const cards = computed(() => [
 </script>
 
 <template>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-4 xl:grid-cols-4">
         <div v-for="card in cards" :key="card.label"
             class="rounded-xl border border-[#E8EDF3] bg-white px-5 py-5 shadow-sm">
             <p class="text-sm font-semibold text-[#64748B]">

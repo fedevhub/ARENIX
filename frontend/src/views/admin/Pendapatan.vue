@@ -26,34 +26,26 @@ import CardPendapatan from '@/components/admin/pendapatan/cardPendapatan.vue'
 
 import { getPendapatan } from '@/services/pendapatanService'
 
-// ========================================
-// STATE
-// ========================================
-
 const daftarPendapatan = ref([])
 const loading = ref(false)
 const errorMessage = ref('')
 const pencarian = ref('')
 
-// Pagination
 const halamanSaatIni = ref(1)
 const itemPerHalaman = ref(8)
 
-// Date picker
 const inputTanggalMulai = ref(null)
 const inputTanggalAkhir = ref(null)
 
 let pickerMulai = null
 let pickerAkhir = null
 
-// Tanggal filter internal: YYYY-MM-DD
 const tanggalMulai = ref('')
 const tanggalAkhir = ref('')
 
 const tanggalMulaiDiterapkan = ref('')
 const tanggalAkhirDiterapkan = ref('')
 
-// Tanggal hari ini
 const tanggal = new Intl.DateTimeFormat('id-ID', {
     weekday: 'long',
     day: 'numeric',
@@ -61,17 +53,11 @@ const tanggal = new Intl.DateTimeFormat('id-ID', {
     year: 'numeric',
 }).format(new Date())
 
-// ========================================
-// KONFIGURASI DATE PICKER
-// ========================================
 
 const konfigurasiDatePicker = {
     locale: Indonesian,
-
-    // Format penyimpanan
     dateFormat: 'Y-m-d',
 
-    // Format tampilan
     altInput: true,
     altFormat: 'd/m/Y',
 
@@ -82,9 +68,6 @@ const konfigurasiDatePicker = {
         'h-10 w-[190px] rounded-[10px] border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#F79338]',
 }
 
-// ========================================
-// MENGAMBIL DATA PENDAPATAN
-// ========================================
 
 async function ambilPendapatan() {
     loading.value = true
@@ -118,10 +101,6 @@ async function ambilPendapatan() {
     }
 }
 
-// ========================================
-// INISIALISASI DATE PICKER
-// ========================================
-
 function inisialisasiDatePicker() {
     pickerMulai = flatpickr(
         inputTanggalMulai.value,
@@ -153,10 +132,6 @@ function inisialisasiDatePicker() {
     )
 }
 
-// ========================================
-// FORMAT TANGGAL
-// ========================================
-
 function ubahKeFormatIndonesia(value) {
     if (!value) {
         return 'Semua tanggal'
@@ -179,10 +154,6 @@ function formatTanggal(value) {
 
     return `${hari}/${bulan}/${tahun}`
 }
-
-// ========================================
-// TERAPKAN FILTER TANGGAL
-// ========================================
 
 function terapkanFilterTanggal() {
     if (
@@ -207,19 +178,13 @@ function terapkanFilterTanggal() {
     halamanSaatIni.value = 1
 }
 
-// ========================================
-// CLEAR FILTER TANGGAL
-// ========================================
-
 function clearFilterTanggal() {
-    // Kosongkan tanggal mulai dan akhir
     tanggalMulai.value = ''
     tanggalAkhir.value = ''
 
     tanggalMulaiDiterapkan.value = ''
     tanggalAkhirDiterapkan.value = ''
-
-    // Bersihkan date picker
+r
     if (pickerMulai) {
         pickerMulai.clear()
         pickerMulai.set('minDate', null)
@@ -230,14 +195,9 @@ function clearFilterTanggal() {
         pickerAkhir.set('minDate', null)
     }
 
-    // Reset halaman dan pesan error
     halamanSaatIni.value = 1
     errorMessage.value = ''
 }
-
-// ========================================
-// FORMAT RUPIAH
-// ========================================
 
 function formatUang(angka) {
     return new Intl.NumberFormat('id-ID', {
@@ -257,10 +217,6 @@ function ambilTotalBayar(item) {
         0
     )
 }
-
-// ========================================
-// FILTER DAN PENCARIAN
-// ========================================
 
 const pendapatanDitampilkan = computed(() => {
     const keyword = pencarian.value
@@ -311,10 +267,6 @@ const pendapatanDitampilkan = computed(() => {
     })
 })
 
-// ========================================
-// EKSPOR PDF
-// ========================================
-
 function eksporPDF() {
     const doc = new jsPDF({
         orientation: 'landscape',
@@ -324,7 +276,6 @@ function eksporPDF() {
 
     const dataPDF = pendapatanDitampilkan.value
 
-    // Header
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(18)
     doc.setTextColor(20, 39, 68)
@@ -351,7 +302,6 @@ function eksporPDF() {
         32
     )
 
-    // Ringkasan
     const totalPendapatan = dataPDF.reduce(
         (total, item) => {
             return total + ambilTotalBayar(item)
@@ -375,7 +325,6 @@ function eksporPDF() {
         48
     )
 
-    // Tabel PDF
     autoTable(doc, {
         startY: 55,
 
@@ -487,10 +436,6 @@ function eksporPDF() {
     doc.save(namaFile)
 }
 
-// ========================================
-// PAGINATION
-// ========================================
-
 watch(pencarian, () => {
     halamanSaatIni.value = 1
 })
@@ -545,9 +490,6 @@ const infoRentangData = computed(() => {
     }
 })
 
-// ========================================
-// LIFECYCLE
-// ========================================
 
 onMounted(async () => {
     inisialisasiDatePicker()
@@ -569,7 +511,6 @@ onBeforeUnmount(() => {
 
 <template>
     <main class="min-h-full bg-[#F4F6F8] p-4 sm:p-6 md:p-8" style="font-family: 'DM Sans', Arial, sans-serif">
-        <!-- HEADER -->
         <div>
             <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#142744] md:text-4xl">
                 Kelola Pendapatan
@@ -585,14 +526,10 @@ onBeforeUnmount(() => {
                 </p>
             </div>
         </div>
-
-        <!-- CARD RINGKASAN -->
         <CardPendapatan />
 
-        <!-- FILTER TANGGAL -->
         <div
             class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 print:hidden">
-            <!-- DATE PICKER -->
             <div class="flex flex-wrap items-center gap-2">
                 <input ref="inputTanggalMulai" type="text" placeholder="DD/MM/YYYY" aria-label="Tanggal mulai" />
 
@@ -601,23 +538,18 @@ onBeforeUnmount(() => {
                 <input ref="inputTanggalAkhir" type="text" placeholder="DD/MM/YYYY" aria-label="Tanggal akhir" />
             </div>
 
-            <!-- TOMBOL AKSI -->
             <div class="flex flex-wrap items-center gap-2">
-
-                <!-- CLEAR -->
                 <button type="button" @click="clearFilterTanggal"
                     class="flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
                     <X :size="15" />
                     Clear
                 </button>
 
-                <!-- TERAPKAN -->
                 <button type="button" @click="terapkanFilterTanggal"
                     class="flex h-10 min-w-[124px] items-center justify-center rounded-lg bg-[#FF9638] px-5 text-sm font-semibold text-white transition hover:bg-[#E98228]">
                     Terapkan
                 </button>
 
-                <!-- EKSPOR PDF -->
                 <button type="button" @click="eksporPDF"
                     class="flex h-10 min-w-[124px] items-center justify-center gap-2 rounded-lg border border-[#FF9638] bg-white px-4 text-sm font-semibold text-[#FF9638] transition hover:bg-orange-50">
                     <FileDown :size="15" />
@@ -626,7 +558,6 @@ onBeforeUnmount(() => {
             </div>
         </div>
 
-        <!-- ERROR ALERT -->
         <div v-if="errorMessage" role="alert"
             class="mt-6 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <AlertCircle :size="20" class="shrink-0" />
@@ -634,7 +565,6 @@ onBeforeUnmount(() => {
             <span>{{ errorMessage }}</span>
         </div>
 
-        <!-- TABEL PENDAPATAN -->
         <div class="mt-3">
             <tablePendapatan :pendapatan="pendapatanPaginasi" :loading="loading" :halaman-saat-ini="halamanSaatIni"
                 :total-halaman="totalHalaman" :info-rentang="infoRentangData"

@@ -60,15 +60,12 @@ const createTarif = async (req, res) => {
         const {
             lapangan_id,
             tipe_hari,
-            pakai_lampu,
             harga_per_jam,
         } = req.body
 
         if (
             !lapangan_id ||
             !tipe_hari ||
-            pakai_lampu === undefined ||
-            pakai_lampu === null ||
             harga_per_jam === undefined ||
             harga_per_jam === null ||
             harga_per_jam === ''
@@ -93,17 +90,6 @@ const createTarif = async (req, res) => {
             })
         }
 
-        if (
-            typeof pakai_lampu !== 'boolean' ||
-            !Number.isFinite(Number(harga_per_jam)) ||
-            Number(harga_per_jam) <= 0
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: 'Data lampu atau harga tidak valid',
-            })
-        }
-
         const lapangan = await Lapangan.findById(lapangan_id)
 
         if (!lapangan) {
@@ -116,7 +102,6 @@ const createTarif = async (req, res) => {
         const existing = await Tarif.findOne({
             lapangan_id,
             tipe_hari,
-            pakai_lampu,
         })
 
         if (existing) {
@@ -129,7 +114,6 @@ const createTarif = async (req, res) => {
         const data = await Tarif.create({
             lapangan_id,
             tipe_hari,
-            pakai_lampu,
             harga_per_jam: Number(harga_per_jam),
         })
 
@@ -165,7 +149,6 @@ const updateTarif = async (req, res) => {
         const {
             lapangan_id,
             tipe_hari,
-            pakai_lampu,
             harga_per_jam,
         } = req.body
 
@@ -182,8 +165,6 @@ const updateTarif = async (req, res) => {
         if (
             !lapangan_id ||
             !tipe_hari ||
-            pakai_lampu === undefined ||
-            pakai_lampu === null ||
             harga_per_jam === undefined ||
             harga_per_jam === null ||
             harga_per_jam === ''
@@ -208,17 +189,6 @@ const updateTarif = async (req, res) => {
             })
         }
 
-        if (
-            typeof pakai_lampu !== 'boolean' ||
-            !Number.isFinite(Number(harga_per_jam)) ||
-            Number(harga_per_jam) <= 0
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: 'Data lampu atau harga tidak valid',
-            })
-        }
-
         const tarif = await Tarif.findById(id)
 
         if (!tarif) {
@@ -237,12 +207,10 @@ const updateTarif = async (req, res) => {
             })
         }
 
-        // Cek kombinasi tarif lain, kecuali data yang sedang diedit
         const existing = await Tarif.findOne({
             _id: { $ne: id },
             lapangan_id,
             tipe_hari,
-            pakai_lampu,
         })
 
         if (existing) {
@@ -254,7 +222,6 @@ const updateTarif = async (req, res) => {
 
         tarif.lapangan_id = lapangan_id
         tarif.tipe_hari = tipe_hari
-        tarif.pakai_lampu = pakai_lampu
         tarif.harga_per_jam = Number(harga_per_jam)
 
         await tarif.save()

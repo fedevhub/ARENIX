@@ -30,8 +30,6 @@ const TARIF_WEEKDAY_DEFAULT = 55000
 const TAMBAHAN_WEEKEND_DEFAULT = 20000
 const TAMBAHAN_LAMPU_DEFAULT = 15000
 
-// Tarif khusus dari admin dipakai terlebih dahulu. Bila kombinasinya belum
-// dibuat, tampilkan aturan tarif standar agar informasi lapangan tetap lengkap.
 const tarifWeekday = computed(() =>
     tarifLapangan.value?.Weekday?.dasar ?? TARIF_WEEKDAY_DEFAULT,
 )
@@ -91,7 +89,6 @@ onMounted(() => muatAwal())
         <div v-if="loading" class="mt-6 h-96 animate-pulse rounded-3xl bg-white" />
 
         <template v-else-if="lapangan">
-            <!-- Foto + info -->
             <div class="mt-6 grid gap-6 lg:grid-cols-2">
                 <div class="h-72 overflow-hidden rounded-3xl bg-slate-100 lg:h-auto lg:min-h-[330px]">
                     <img v-if="lapangan.gambar" :src="gambarUrl(lapangan.gambar)" :alt="lapangan.nama"
@@ -126,7 +123,6 @@ onMounted(() => muatAwal())
                 </div>
             </div>
 
-            <!-- Maintenance -->
             <template v-if="!aktif">
                 <h2 class="mt-8 text-2xl font-semibold text-[#142744]">Jadwal &amp; slot kosong</h2>
                 <p
@@ -135,7 +131,6 @@ onMounted(() => muatAwal())
                 </p>
             </template>
 
-            <!-- Jadwal & slot -->
             <template v-else>
                 <div
                     class="mt-6 rounded-3xl border border-[#E1E8F0] bg-white p-6 shadow-[0_2px_8px_rgba(20,39,68,0.04)]">

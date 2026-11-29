@@ -70,9 +70,6 @@ const hitungRincian = async (booking) => {
             ?? tarifDasar?.harga_per_jam
             ?? (tipeHari === 'Weekend' ? 75000 : 55000);
 
-        // Booking baru menyimpan biaya lampu agar rincian tetap akurat
-        // walaupun tarif diubah kemudian. Booking lama tetap ditampilkan
-        // dengan perhitungan tarif sebelumnya.
         biayaLampu = booking.biaya_lampu ?? Math.max(
             0,
             booking.total_biaya - (hargaDasar * booking.durasi_jam)
@@ -120,7 +117,6 @@ const getPendapatan = async (req, res) => {
   }
 };
 
-// Mengambil ringkasan untuk empat kartu pendapatan
 const getPendapatanRingkasan = async (req, res) => {
   try {
     const [totalBooking, bookingSelesai, bookingDibatalkan, dataPendapatan] =
@@ -511,8 +507,6 @@ const createBooking = async (req, res) => {
                 pakai_lampu: true
             });
 
-            // Tarif lampu tersimpan sebagai tarif per jam lama; selisihnya
-            // dipakai sebagai biaya lampu satu kali per booking.
             biayaLampu = Math.max(
                 0,
                 (tarifLampu?.harga_per_jam ?? hargaDasar + 15000) - hargaDasar

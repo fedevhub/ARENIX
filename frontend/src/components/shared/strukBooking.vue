@@ -21,7 +21,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
 <template>
     <article
         class="mx-auto w-full max-w-[560px] overflow-hidden rounded-[32px] border border-[#E1E8F0] bg-white shadow-[0_2px_8px_rgba(20,39,68,0.04)] print:max-w-full print:rounded-none print:border-0 print:shadow-none print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
-        <!-- Header -->
         <header class="flex items-start justify-between gap-4 bg-[#142744] px-9 pb-12 pt-8">
             <div>
                 <p class="text-[28px] font-semibold leading-none text-white">ARENIX</p>
@@ -35,7 +34,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
         </header>
 
         <div class="px-9 pb-12 pt-8">
-            <!-- Kode booking -->
             <div>
                 <p class="text-[11px] font-semibold uppercase text-[#65758B]">Kode Booking</p>
                 <p class="mt-1 text-4xl font-bold leading-tight text-[#142744]">{{ kodeBooking(booking) }}</p>
@@ -48,7 +46,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
 
             <div class="my-5 border-t border-dashed border-[#D5DFEC]" />
 
-            <!-- Data booking -->
             <dl class="space-y-4 text-sm">
                 <div class="flex justify-between gap-4">
                     <dt class="text-[#65758B]">Nama Penyewa</dt>
@@ -74,7 +71,6 @@ const lampu = computed(() => (r.value.jam_lampu ?? 0) * (r.value.tambahan_lampu_
 
             <div class="my-5 border-t border-[#E1E8F0]" />
 
-            <!-- Pembayaran -->
             <dl class="space-y-4 text-sm">
                 <div class="flex justify-between gap-4">
                     <dt class="text-[#65758B]">

@@ -2,7 +2,6 @@ import { ref } from "vue";
 import { ubahStatusBooking, batalkanBooking } from "@/services/bookingService";
 import { kodeBooking } from "@/lib/format";
 
-// onSelesai: fungsi untuk memuat ulang data setelah aksi berhasil
 export function useAksiBooking(onSelesai) {
   const sedangProses = ref(false);
 

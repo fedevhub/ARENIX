@@ -22,10 +22,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// STATIC FILES - HARUS SEBELUM ROUTE 404
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Halaman utama
 app.get('/', (req, res) => {
     res.status(200).json({
         success: true,
@@ -33,7 +31,6 @@ app.get('/', (req, res) => {
     });
 });
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use('/api/users', userRoutes);
@@ -43,7 +40,6 @@ app.use('/api/tarif', tarifRoutes);
 app.use('/api/booking', bookingRoutes);
 app.use("/api/audit-log", auditLogRoutes);
 
-// Error 404
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -51,7 +47,6 @@ app.use((req, res) => {
     });
 });
 
-// Error handler
 app.use((err, req, res, next) => {
     console.error(err);
 
