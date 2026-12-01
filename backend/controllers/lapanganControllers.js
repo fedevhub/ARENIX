@@ -201,7 +201,7 @@ const deleteLapangan = async (req, res) => {
             lapangan_id: req.params.id
         }); 
 
-        const data = await Lapangan.findByIdAndDelete(req.paras.id);
+        const data = await Lapangan.findByIdAndDelete(req.params.id);
 
         if (!data) {
             return res.status(400).json({

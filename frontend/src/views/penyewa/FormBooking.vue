@@ -75,7 +75,7 @@ onMounted(() => muatAwal({
             <ArrowLeft :size="16" /> Kembali
         </button>
 
-        <h1 class="mt-10 text-4xl font-semibold leading-tight text-[#142744] md:text-[40px]">Booking lapangan</h1>
+        <h1 class="mt-3 text-4xl font-semibold leading-tight text-[#142744] md:text-[40px]">Booking lapangan</h1>
         <p class="mt-1 text-base text-[#65758B]">Pilih tanggal dan jam main. Data penyewa diambil dari akunmu.</p>
 
         <div v-if="error || galat" role="alert"
